@@ -32,7 +32,7 @@ const registerUser = async ({ name, email, password }) => {
     );
     user.token = token;
     user.password = undefined;
-    return { user, token };
+    return { user };
     // return { ...user,  token, password: undefined };
 };
 
@@ -53,8 +53,8 @@ const loginUser = async ({ email, password }) => {
             { id: user.id, email: user.email },
             process.env.JWT_SECRET
         );
-        user.token = token;
-        return { user, token };  //  
+        // user.token = token;
+        return { user , token };  //  
     } catch (err) {
         throw new Error(`Error in loginUser: ${err.message}`);
     }

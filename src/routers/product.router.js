@@ -14,7 +14,22 @@ router.post(
 
 router.get(
     "/",
+    authMiddleware,
     productController.getAllProducts
+);
+
+router.get(
+    "/:id",
+    authMiddleware,
+    productController.getProductById
+);
+
+router.put(
+    "/update/:id",
+    authMiddleware,
+    upload.array('file'),
+    // upload.single("file"),     // If you want to allow updating the product image as well
+    productController.updateProduct
 );
 
 router.delete(

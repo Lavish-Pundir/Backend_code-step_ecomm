@@ -1,4 +1,5 @@
 import productService from "../services/product.service.js";
+import {decodeToken} from "../utils/token.utils.js";
 
 const addProduct = async (req, res) => {
     try {
@@ -21,15 +22,17 @@ const addProduct = async (req, res) => {
     } catch (err) {
         return res.status(500).json({
             success: false,
-            message: err.message 
+            message: err.message
         });
 
     }
 };
 
-const getAllProducts =async (req, res) => {
+const getAllProducts = async (req, res) => {
+    const currentUserId = req.user.id;
+    // console.log("Current User ID in getAllProducts:", currentUserId);
     try {
-        const products = await productService.getAllProducts();
+        const products = await productService.getAllProducts({id: currentUserId});
         return res.status(200).json({
             success: true,
             data: products,
@@ -43,6 +46,51 @@ const getAllProducts =async (req, res) => {
     }
 }
 
+const getProductById = async (req, res) => {
+    try {
+        const productId = req.params.id;
+        const product = await productService.getProductById(productId);
+        if (product) {
+            return res.status(200).json({
+                success: true,
+                data: product,
+                message: "Product fetched successfully"
+            });
+        } else {
+            return res.status(404).json({
+                success: false,
+                message: "Product not found"
+            })
+        }
+    } catch (err) {
+        return res.status(500).json({
+            success: false,
+            message: err.message
+        });
+    }
+};
+
+const updateProduct = async (req, res) => {
+    try {
+       
+        const productId = req.params.id;
+        const { name, price, description } = req.body || {};
+        const updateData = { name, price, description };
+
+        const updatedProduct = await productService.updateProduct(productId, req.user.id, updateData);
+        return res.status(200).json({
+            success: true,
+            data: updatedProduct,
+            message: "Product updated successfully"
+        });
+    } catch (err) {
+        return res.status(500).json({
+            success: false,
+            message: err.message
+        });
+    }
+};
+
 const deleteProduct = async (req, res) => {
     try {
         const productId = req.params.id;
@@ -52,7 +100,6 @@ const deleteProduct = async (req, res) => {
                 success: true,
                 message: "Product deleted successfully"
             });
-
         } else {
             return res.status(404).json({
                 success: false,
@@ -70,5 +117,7 @@ const deleteProduct = async (req, res) => {
 export default {
     addProduct,
     getAllProducts,
+    getProductById,
+    updateProduct,
     deleteProduct
 }

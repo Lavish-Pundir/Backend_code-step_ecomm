@@ -2,6 +2,9 @@ import jwt from 'jsonwebtoken';
 
 const authMiddleware = (req, res, next) => {
     try {
+        console.log("Header:", authHeader);
+console.log("Token:", token);
+console.log("JWT_SECRET:", process.env.JWT_SECRET);
         const authHeader = req.headers.authorization;
 
         if (!authHeader) {

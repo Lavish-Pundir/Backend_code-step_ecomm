@@ -55,12 +55,22 @@ const deleteProduct = async (productId, userId) => {
     } catch (err) {
         throw new Error(`Error in deleteProduct: ${err.message}`);
     }
-}
+};
+
+const searchProducts = async (query) => {
+    try {
+        const searchResults = await productRepository.searchProducts(query);
+        return searchResults;
+    } catch (err) { 
+        throw new Error(`Error in searchProducts: ${err.message}`);
+    }
+};
 
 export default {
     addProductService,
     getAllProducts,
     getProductById,
     updateProduct,
-    deleteProduct
+    deleteProduct,
+    searchProducts,
 }

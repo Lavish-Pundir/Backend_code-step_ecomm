@@ -12,7 +12,7 @@ const createProduct = async (data) => {
 const getProducts = async (id) => {
     // console.log("User ID in getProducts:", id);
     try {
-        const products = await ProductModel.find({userId:id}).populate("userId", "name email");
+        const products = await ProductModel.find({ userId: id }).populate("userId", "name email");
         return products;
     } catch (err) {
         throw new Error(`Error in getProducts: ${err.message}`);
@@ -59,10 +59,27 @@ const deleteProduct = async (productId, userId) => {
     }
 }
 
+const searchProducts = async (query) => {
+    try {
+        const searchResults = await ProductModel.find({
+            $or: [
+                { name: { $regex: query, $options: "i" } },
+                { category: { $regex: query, $options: "i" } },
+                { description: { $regex: query, $options: "i" } }
+            ]
+        }).populate("userId", "name email");
+
+        return searchResults;
+    } catch (err) {
+        throw new Error(`Error in searchProducts: ${err.message}`);
+    }
+};
+
 export default {
     createProduct,
     getProducts,
     getProductById,
     updateProduct,
-    deleteProduct
+    deleteProduct,
+    searchProducts,
 }

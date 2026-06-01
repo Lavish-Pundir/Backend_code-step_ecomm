@@ -19,6 +19,12 @@ router.get(
 );
 
 router.get(
+    "/search",
+    // authMiddleware,
+    productController.searchProducts
+);
+
+router.get(
     "/:id",
     authMiddleware,
     productController.getProductById

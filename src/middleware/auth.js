@@ -2,6 +2,9 @@ import jwt from 'jsonwebtoken';
 
 const authMiddleware = (req, res, next) => {
     try {
+        console.log("Header:", authHeader);
+console.log("Token:", token);
+console.log("JWT_SECRET:", process.env.JWT_SECRET);
         const authHeader = req.headers.authorization;
 
         if (!authHeader) {
@@ -11,7 +14,7 @@ const authMiddleware = (req, res, next) => {
         const token = authHeader.split(" ")[1];
 
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
+            // console.log("Decoded Token:", decoded); // Debugging line
         req.user = decoded;
         next();
 
